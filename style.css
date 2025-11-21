@@ -1,0 +1,551 @@
+/* STILURI DE BAZA ȘI FUNDAL */
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+html {
+    height: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    max-width: 700px;
+    width: 90%;
+    margin: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 0 0 10px 0;
+    color: #2d3748;
+    font-size: 2em;
+}
+
+.header p {
+    margin: 0;
+    color: #718096;
+    font-size: 1em;
+}
+
+/* SCOR ȘI TIMER */
+.score-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 10px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-label {
+    font-size: 0.85em;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.timer-container {
+    margin-bottom: 25px;
+}
+
+.timer-display {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.timer-seconds {
+    font-size: 3em;
+    font-weight: bold;
+    color: #48bb78; /* Green */
+    transition: color 0.3s ease;
+}
+
+.timer-seconds.warning {
+    color: #f6ad55; /* Orange */
+}
+
+.timer-seconds.danger {
+    color: #f56565; /* Red */
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.timer-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #48bb78, #38a169);
+    transition: width 0.1s linear, background 0.3s ease;
+    border-radius: 10px;
+}
+
+.timer-fill.warning {
+    background: linear-gradient(90deg, #f6ad55, #ed8936);
+}
+
+.timer-fill.danger {
+    background: linear-gradient(90deg, #f56565, #e53e3e);
+}
+
+/* SECȚIUNEA ÎNTREBĂRI ȘI INDICIU */
+.question-section {
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phrase-display {
+    font-size: 1.3em;
+    color: #2d3748;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.hint-button-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hint-button {
+    background: #f6ad55;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(246, 173, 85, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.hint-button:hover:not(:disabled) {
+    background: #ed8936;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(246, 173, 85, 0.5);
+}
+
+.hint-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #cbd5e0;
+}
+
+.input-section {
+    margin-bottom: 25px;
+}
+
+.answer-input, .name-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+}
+
+.answer-input:focus, .name-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.answer-input:disabled {
+    background: #f7fafc;
+    cursor: not-allowed;
+}
+
+/* SECȚIUNEA BUTOANE */
+.button-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.verify-button, .next-button, .restart-button, .start-button, .leaderboard-button, .back-button {
+    flex: 1;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.verify-button {
+    background: #48bb78;
+    color: white;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+.verify-button:hover:not(:disabled) {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.verify-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.next-button {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.next-button:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.restart-button {
+    background: #ed8936;
+    color: white;
+    box-shadow: 0 4px 15px rgba(237, 137, 54, 0.3);
+}
+
+.restart-button:hover {
+    background: #dd6b20;
+    transform: translateY(-2px);
+}
+
+.start-button {
+    background: #48bb78;
+    color: white;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+}
+
+.start-button:hover:not(:disabled) {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.start-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.leaderboard-button {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.leaderboard-button:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.back-button {
+    background: #718096;
+    color: white;
+    box-shadow: 0 4px 15px rgba(113, 128, 150, 0.3);
+}
+
+.back-button:hover {
+    background: #4a5568;
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FEEDBACK ȘI INDICIU AFISAT */
+.feedback-section {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.feedback-section.success {
+    background: #c6f6d5;
+    color: #22543d;
+    border: 2px solid #48bb78;
+}
+
+.feedback-section.error {
+    background: #fed7d7;
+    color: #742a2a;
+    border: 2px solid #f56565;
+}
+
+.hint-section {
+    background: #fef5e7;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #f6ad55;
+    margin-bottom: 20px;
+}
+
+.hint-label {
+    font-weight: 600;
+    color: #c05621;
+    margin-bottom: 5px;
+}
+
+.hint-text {
+    color: #744210;
+    font-size: 0.95em;
+}
+
+/* ECRANE SPECIALE (GAME OVER, LEADERBOARD) */
+.game-over {
+    text-align: center;
+}
+
+.game-over h2 {
+    color: #2d3748;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 3em;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 30px;
+}
+
+.celebration {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.welcome-section {
+    text-align: center;
+}
+
+.welcome-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.welcome-section h2 {
+    color: #2d3748;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+}
+
+.name-input-section {
+    margin-bottom: 30px;
+}
+
+.leaderboard-section {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.leaderboard-table th {
+    background: #f7fafc;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #2d3748;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.leaderboard-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+.leaderboard-table tr:hover {
+    background: #f7fafc;
+}
+
+.rank-badge {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+}
+
+.rank-1 { background: #ffd700; color: #333; }
+.rank-2 { background: #c0c0c0; color: #333; }
+.rank-3 { background: #cd7f32; color: white; }
+.rank-other { background: #cbd5e0; color: #333; }
+
+.no-data-message {
+    text-align: center;
+    padding: 40px;
+    color: #718096;
+    font-size: 1.1em;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+    20%, 40%, 60%, 80% { transform: rotate(10deg); }
+}
+
+/* ------------------------------------------- */
+/* ADAPTARI RESPONSIVE (Optimizare Mobile) */
+/* ------------------------------------------- */
+
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start; 
+        padding-top: 20px;
+    }
+
+    .container {
+        width: 98%; 
+        max-width: none;
+        margin: 10px 1%;
+        padding: 20px;
+        box-shadow: none; 
+        border-radius: 0;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .welcome-section h2 {
+        font-size: 1.4em;
+    }
+
+    .phrase-display {
+        font-size: 1.1em;
+        padding: 15px;
+        min-height: 100px;
+    }
+    
+    .score-section {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    .score-item {
+        width: 48%; 
+        margin-bottom: 15px;
+    }
+    
+    .score-value {
+        font-size: 1.2em;
+    }
+
+    .timer-seconds {
+        font-size: 2.5em;
+    }
+
+    .button-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .verify-button, .next-button, .restart-button, .start-button, .leaderboard-button, .back-button {
+        padding: 15px 20px;
+        font-size: 1em;
+    }
+
+    .hint-button {
+        padding: 10px 25px;
+        font-size: 1em;
+    }
+
+    .answer-input, .name-input {
+        padding: 12px 15px;
+    }
+    
+    .leaderboard-table th, .leaderboard-table td {
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+    
+    .leaderboard-table th:last-child, 
+    .leaderboard-table td:last-child {
+        display: none;
+    }
+}
+
+
+/* ------------------------------------------- */
+/* OPTIMIZARE DESKTOP (Paginare Web) */
+/* ------------------------------------------- */
+
+@media (min-width: 700px) {
+    .container {
+        width: 650px; 
+        padding: 50px;
+        margin: 50px auto; 
+    }
+    
+    .button-section {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .verify-button, .next-button, .restart-button, .start-button, .leaderboard-button {
+        min-width: 48%; 
+        flex-grow: 1;
+    }
+}

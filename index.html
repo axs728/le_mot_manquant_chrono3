@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Mot Manquant Chrono</title>
+  
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  
+    <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div class="container">
+   
+        <div id="welcome-screen">
+      <div class="welcome-section">
+        <div class="welcome-icon">🎯</div>
+        <div class="header">
+          <h1 id="game-title">Le Mot Manquant Chrono</h1>
+          <h2 id="welcome-text">Bienvenue ! Entrez votre nom pour commencer</h2>
+        </div>
+        <div class="name-input-section">
+          <input type="text" class="name-input" id="player-name-input" placeholder="Votre nom..." maxlength="30">
+        </div>
+        <div class="button-section">
+          <button class="start-button" id="start-game-button" disabled>
+            <span id="start-button-text">Commencer le jeu</span>
+          </button>
+        </div>
+        <div class="button-section">
+          <button class="leaderboard-button" id="view-leaderboard-button">
+            <span id="leaderboard-button-text">Voir le classement</span>
+          </button>
+        </div>
+      </div>
+    </div>
+   
+        <div id="game-screen" class="hidden">
+      <div class="header">
+        <h1 id="game-title-playing">Le Mot Manquant Chrono</h1>
+        <p id="instructions">Complétez la phrase le plus vite possible</p>
+      </div>
+      <div class="score-section">
+        <div class="score-item">
+          <div class="score-label">Joueur</div>
+          <div class="score-value" id="player-name-display">-</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Question</div>
+          <div class="score-value" id="current-question">1/10</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Score</div>
+          <div class="score-value" id="score">0</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">⏱️ Temps</div>
+          <div class="score-value" id="total-time">0:00</div>
+        </div>
+      </div>
+      
+      <div class="timer-container">
+        <div class="timer-display">
+          <div class="timer-seconds" id="timer-seconds">30</div>
+        </div>
+        <div class="timer-bar">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+      
+      <div class="question-section">
+        <div class="phrase-display" id="phrase-display"></div>
+      </div>
+      
+      <div class="hint-button-section" id="hint-button-section">
+        <button class="hint-button" id="hint-button">
+          <span>💡</span> <span id="hint-button-text">Indice (<span id="hints-remaining">3</span> restants)</span>
+        </button>
+      </div>
+      
+      <div class="input-section" id="input-section">
+        <input type="text" class="answer-input" id="answer-input" placeholder="Tapez votre réponse ici...">
+      </div>
+      
+      <div class="button-section" id="verify-button-container">
+        <button class="verify-button" id="verify-button">
+          <span id="verify-button-text">Vérifier</span>
+        </button>
+      </div>
+      
+      <div class="feedback-section hidden" id="feedback"></div>
+      
+      <div class="hint-section hidden" id="hint-display-section">
+        <div class="hint-label">💡 Indice :</div>
+        <div class="hint-text" id="hint-text"></div>
+      </div>
+      
+      <div class="button-section hidden" id="next-button-container">
+        <button class="next-button" id="next-button">
+          <span id="next-button-text">Suivant</span>
+        </button>
+      </div>
+    </div>
+   
+        <div id="game-over-screen" class="hidden game-over">
+      <div class="celebration">🎉</div>
+      <h2>Jeu Terminé !</h2>
+      <div class="final-score" id="final-score">0/10</div>
+      <div class="button-section">
+        <button class="restart-button" id="restart-button">
+          <span id="restart-button-text">Recommencer</span>
+        </button>
+      </div>
+      <div class="button-section">
+        <button class="leaderboard-button" id="view-leaderboard-final-button">
+          <span id="leaderboard-button-text-final">Voir le classement</span>
+        </button>
+      </div>
+    </div>
+   
+        <div id="leaderboard-screen" class="hidden">
+      <div class="header">
+        <h1 id="leaderboard-title">🏆 Classement</h1>
+      </div>
+      <div class="leaderboard-section" id="leaderboard-content">
+        <div class="no-data-message">Chargement...</div>
+      </div>
+      <div class="button-section">
+        <button class="back-button" id="back-to-welcome-button">Retour</button>
+      </div>
+    </div>
+  </div>
+  
+    <script src="script.js"></script>
+ </body>
+</html>
